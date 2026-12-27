@@ -1,0 +1,39 @@
+# Drawing robot
+
+I built a robot that draws on a vertical sheet of paper. I can hang it on the rack in about two seconds. The drive gears support its weight, and the offset center of mass keeps a ball transfer unit pressed against the wall. Two motors drive the carriage along a rack, a lead screw moves the marker along the arm, and a servo lifts it between strokes.
+
+**2026 All-Russian School Olympiad · Informatics, robotics track · Regional winner and national finalist**
+
+[Pen lift video](media/pen-lift.mp4) · [Mechanical drawings](mechanical/pdf/) · [Control system](docs/controls.md)
+
+| Regional build | National finals |
+| --- | --- |
+| ![Aluminum prototype](media/regional.jpg) | ![Printed body](media/final.jpg) |
+| Aluminum structure | I redesigned roughly three quarters of the body and printed replacement parts at school. |
+
+## How the robot moves
+
+[Watch the hardware test](media/hardware-test.mp4) to see the white regional build travel along the rack and the black finals build being mounted. The [animation](media/marker-animation.mp4) illustrates the marker linkage. I used AI to help prepare the animation.
+
+## Motion and control
+
+The [English control notes](docs/controls.md) follow one button press from the Nano to the ESP32 and identify the motor and servo pins.
+
+I split the interface and motion tasks between two microcontrollers. In the archived sketch, the Nano reads six buttons and sends the selected number over UART. The ESP32 commands the motors and marker servo. The archived sketches show only part of that system. I left go_one() through go_six() empty because I had to program the six button actions during the competition round.
+
+| Assembly | Design files |
+| --- | --- |
+| Drive and enclosure | [STEP models](mechanical/step/) · [Printable meshes](mechanical/stl/) |
+| Electronics | [EasyEDA Pro project](electronics/etz.epro) · [Placement table](electronics/etz-placement.csv) · [Schematic](electronics/schematic-etz.pdf) |
+| Interface | [Arduino Nano sketch](firmware/nano_input/nano_input.ino) |
+| Motion | [ESP32 sketch](firmware/esp32_motion/esp32_motion.ino) |
+
+## What reached the finals
+
+The custom PCB arrived late. I used a soldered prototype at the finals. Wires came loose during the test, and I ran out of time. I would add strain relief and run the backup circuit through repeated motion cycles before another competition.
+
+| Manufactured PCB · untested | Routing from the design file |
+| --- | --- |
+| ![Drawing robot PCB](media/board.jpg) | ![Two copper routing layers](electronics/etz.svg) |
+
+Import etz.epro in EasyEDA Pro and open PCB1 to inspect the routing. The board measures approximately 98.8 × 96.8 mm. The preview shows traces and vias only. I have not run this board on the robot.
