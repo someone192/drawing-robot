@@ -2,6 +2,8 @@
 
 [Build gallery (81 photos)](gallery/README.md) · [Photo archive (PDF)](gallery/18_Drawing_Robot_Photos.pdf)
 
+[Drawings and electronics](design/README.md) · [Engineering archive (PDF)](design/19_Drawing_Robot_Drawings_and_Electronics.pdf)
+
 I built a robot that draws on a vertical sheet of paper. I can hang it on the rack in about two seconds. The drive gears support its weight, and the offset center of mass keeps a ball transfer unit pressed against the wall. Two motors drive the carriage along a rack, a lead screw moves the marker along the arm, and a servo lifts it between strokes.
 
 **2026 All-Russian School Olympiad · Informatics, robotics track · Regional winner and national finalist**
