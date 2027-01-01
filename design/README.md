@@ -33,7 +33,7 @@ I drew these side views to work out how the gears and the lower support hold the
 
 ## Forces at the rack and wall
 
-The upper gears carry the weight. The lower ball rolls against the wall.
+The upper gears carry the weight. A ball transfer unit rolls against the wall.
 
 [![Forces at the rack and wall](page-03.png)](page-03.png)
 
