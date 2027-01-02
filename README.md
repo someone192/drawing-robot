@@ -23,7 +23,7 @@ I built a robot that draws on a vertical sheet of paper. I can hang it on the ra
 
 The [English control notes](docs/controls.md) follow one button press from the Nano to the ESP32 and identify the motor and servo pins.
 
-I split the interface and motion tasks between two microcontrollers. In the archived sketch, the Nano reads six buttons and sends the selected number over UART. The ESP32 commands the motors and marker servo. The archived sketches show only part of that system. I left go_one() through go_six() empty because I had to program the six button actions during the competition round.
+I split the interface and motion tasks between two microcontrollers. In the archived sketch, the Nano reads six buttons and sends the selected number over UART. The ESP32 commands the motors and marker servo. The archived sketches show only part of that system. I left go_one() through go_six() empty because I had to program the six button actions during the competition round. The saved version checks for input six times at startup. It includes the two drive motors but no lead screw control.
 
 | Assembly | Design files |
 | --- | --- |
@@ -34,10 +34,15 @@ I split the interface and motion tasks between two microcontrollers. In the arch
 
 ## What reached the finals
 
-The custom PCB arrived late. I used a soldered prototype at the finals. Wires came loose during the test, and I ran out of time. I would add strain relief and run the backup circuit through repeated motion cycles before another competition.
+The custom PCB arrived late. I used a soldered prototype at the finals. During the equipment check, I repaired loose wires. The ESP32 then stopped responding. I ran out of time to restart it and couldn’t attempt the task. I would add strain relief and run the backup circuit through repeated motion cycles before another competition.
 
 | Manufactured PCB · untested | Routing from the design file |
 | --- | --- |
 | ![Drawing robot PCB](media/board.jpg) | ![Two copper routing layers](electronics/etz.svg) |
 
 Import etz.epro in EasyEDA Pro and open PCB1 to inspect the routing. The board measures approximately 98.8 × 96.8 mm. The preview shows traces and vias only. I have not run this board on the robot.
+
+
+## My work
+
+I designed the mechanism and board, fabricated the parts and wrote the control software. My teacher advised me on debugging. I used AI tools to help understand code and prepare the English notes and animation.
